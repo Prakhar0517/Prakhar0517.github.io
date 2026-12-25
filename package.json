@@ -1,0 +1,12 @@
+{
+  "name": "prakhar0517.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "6.0.0",
+    "@fontsource/cascadia-mono": "6.0.0"
+  }
+}
