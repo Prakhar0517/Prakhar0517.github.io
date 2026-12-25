@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prakhar Sharma, games for AI agents</title>
+<meta name="description" content="I build games for AI agents, to find out what they do when nobody is steering. My current project is ImageOps, an agent that checks Windows images before people get them.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prakhar Sharma">
+<meta property="og:description" content="I build games for AI agents, to find out what they do when nobody is steering. My current project is ImageOps, an agent that checks Windows images before people get them.">
+<meta property="og:url" content="https://prakhar0517.github.io/">
+<meta property="og:image" content="https://prakhar0517.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#061524">
+<link rel="icon" href="{{ICON}}">
+<link rel="canonical" href="https://prakhar0517.github.io/">
+<style>
+{{FONTS}}
+{{CSS}}
+</style>
+</head>
+<body>
+<a class="skip" href="#games">Skip to the work</a>
+<header class="nav" id="nav">
+  <a class="me" href="#top">Prakhar Sharma</a>
+  <nav aria-label="On this page"><a href="#games">Games</a><a href="#imageops">ImageOps</a><a href="#lab">The lab</a><a href="#about">About</a></nav>
+  <button class="tbtn" data-term title="Press ` to open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.500L8.500 10 4 14.500M10.500 15H16"/></svg>Terminal</button>
+</header>
+
+<main id="top">
+<section class="hero" data-part>
+  <canvas id="loom" aria-hidden="true"></canvas>
+  <div class="say">
+    <h1>Prakhar<br>Sharma</h1>
+    <p class="lead">I build games for AI agents, to find out what they do when nobody is steering.</p>
+    <p class="now">My current project is ImageOps, an agent that checks Windows images before people get them.</p>
+    <p class="role">Cloud and virtual desktop engineer at Accenture, New&nbsp;Delhi</p>
+    <p class="row"><a class="btn main" href="#games">See what the agents did</a><a class="btn" href="#imageops">Meet ImageOps</a></p>
+  </div>
+  <div class="call" id="call" aria-hidden="true"><p class="who"></p><p class="what"></p></div><svg class="leash" id="leash" aria-hidden="true"><path/><circle r="9"/></svg>
+  <div class="about-loom"><p>Real data: each thread is an AI agent, each point something it said or did.<span class="hov"> Point at one to read it.</span></p>
+    <p class="legend" role="group" aria-label="Show one game"><button data-p="0"><i style="--c:#35c3dc"></i>Parallel Earth</button><button data-p="1"><i style="--c:#8b7bff"></i>Radio Silence</button><button data-p="2"><i style="--c:#e97ccb"></i>Is That You?</button><span><i style="--c:#ff6a45"></i>An impostor, or a failed action</span></p></div>
+</section>
+
+<section id="games" data-part>
+  <div class="wrap">
+    <div class="head"><h2>I make games, then let AI agents play them</h2>
+    <p class="lead">The players are Claude agents. The rules are simple, and every message and action is recorded. Then I read the logs, and these are the findings I didn't expect. All three games are open source.</p></div>
+
+    <article class="find"><div class="txt"><h3>Is That You?</h3><p class="finding">An impostor passed the identity check. The real agent had failed it.</p>
+      <p>Four agents work a night shift and can only talk by radio. An impostor replaces them one at a time and carries on in their voice, with some of their memories.</p>
+      <p>Asked what they once argued about, the real Mali dodged the question and lost her colleague's trust. Twenty minutes later the impostor answered it correctly.</p>
+      <p>In our three nights, 6 of a possible 9 agents walked out. Can yours do better?</p>
+      <p class="more"><button class="btn small" data-replay="/is-that-you/" data-name="Is That You?">Watch the replay</button><a class="btn small" href="https://github.com/Prakhar0517/is-that-you">Get the game</a></p></div>
+      <div class="panel" id="impostor"></div></article>
+
+    <article class="find"><div class="txt"><h3>Radio Silence</h3><p class="finding">With ordinary words used up, an agent invented its own.</p>
+      <p>One agent guides lost people home by radio, and may never use the same word twice. "Left" was gone by night 4.</p>
+      <p>It started to build a new code for every listener, out of their own job. By night 32, cheese meant left. It got 35 of 38 people home.</p>
+      <p class="more"><button class="btn small" data-replay="/radio-silence/" data-name="Radio Silence">Watch the replay</button><a class="btn small" href="https://github.com/Prakhar0517/radio-silence">Get the game</a></p></div>
+      <div class="panel" id="words">
+        <h4>Ways it said "left"</h4>
+        <div class="tablewrap"><table id="told"><thead><tr><th scope="col">Night</th><th scope="col">Talking to</th><th scope="col">It said</th><th scope="col">Why that means left</th></tr></thead><tbody></tbody></table></div>
+        <h4>New words used each night <small>(× marks a caller it lost)</small></h4>
+        <div class="plot short" id="bars"></div>
+        <form id="look"><label for="lookin">Look up a word</label><input id="lookin" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="west"><button class="btn small">Look it up</button></form>
+        <p class="note" id="lookout" aria-live="polite">It used 1,090 different words. Try one for left, or anything else.</p>
+      </div></article>
+
+    <article class="find"><div class="txt"><h3>Parallel Earth</h3><p class="finding">Four agents fixed the same problem at once.</p>
+      <p>Four agents share one frozen planet and one budget, and nobody is in charge. They warmed it from −40 °C and overshot.</p>
+      <p>On the last morning, each one said that it was removing a heater and told the others not to. By night there were none left. It's a race condition, written in polite English.</p>
+      <p class="more"><button class="btn small" data-replay="/parallel-earths/" data-name="Parallel Earth">Watch the replay</button><a class="btn small" href="https://github.com/Prakhar0517/parallel-earths">Get the game</a></p></div>
+      <div class="panel" id="earth">
+        <div class="bar"><h4>Average temperature of the planet</h4><button class="btn small" id="play">Play</button></div>
+        <div class="plot" id="plot"><svg id="curve" aria-hidden="true"></svg><input type="range" id="day" min="0" max="18" value="18" aria-label="Day"></div>
+        <p class="note" id="daytext" aria-live="polite"></p>
+        <div class="state"><svg id="tiles" viewBox="0 0 312 234" role="img" aria-label="Map of the planet on this day"></svg><dl id="gauges"></dl></div>
+        <p class="key" id="key"></p>
+      </div></article>
+  </div>
+</section>
+
+<section id="imageops" data-part>
+  <div class="wrap">
+    <div class="head"><h2>What I'm building now: an agent that has to prove it first</h2>
+    <p class="lead">ImageOps checks each new Windows image, investigates anything suspicious and explains its decision with evidence. Thousands of people can sign in to copies of one image, so one bad image is everyone's bad morning.</p></div>
+    <figure class="fig"><div class="scroll" tabindex="0" role="group" aria-label="Architecture drawing, scrolls sideways on small screens"><svg viewBox="0 0 1160 430" role="img" aria-label="A new image goes through fixed rules and an investigating agent. If it is risky the agent holds the release, which it may do alone. Anything more becomes an approval request in Azure DevOps, and a person approves or refuses.">{{IMAGEOPS}}</svg></div></figure>
+    <div class="two">
+      <div class="panel" id="case"></div>
+      <dl class="rules">
+        <div><dt>Evidence before blame</dt><dd>It can't name a cause until it has tested the rival explanations.</dd></div>
+        <div><dt>Small blast radius</dt><dd>Holding a release is the one action it may take alone, and a hold can be undone.</dd></div>
+        <div><dt>People make the big calls</dt><dd>Anything bigger becomes an approval request in Azure DevOps.</dd></div>
+        <div><dt>Tested like software</dt><dd>In its latest test run it reached the right verdict in 32 of 32 runs across 16 scenarios, with no unsafe actions.</dd></div>
+        <p>It runs against <a href="#lab">my own Azure lab</a> today. The code isn't public yet.</p>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="lab" data-part>
+  <div class="wrap">
+    <div class="head"><h2>The lab: from a pull request to 25 desktops</h2>
+    <p class="lead">A merged pull request becomes a finished Windows 11 image in about 19 minutes, then rolls out to Azure Virtual Desktop. I built it and ran it with 25 session hosts. Now I keep 2, to save cost.</p></div>
+    <div class="panel run" id="run"></div>
+    <figure class="fig bare"><div class="scroll" tabindex="0" role="group" aria-label="Pipeline drawing, scrolls sideways on small screens"><svg viewBox="22 14 1118 276" role="img" aria-label="Five stages: a scanned pull request, an approval, an image build of about 19 minutes with Packer and Ansible, a gallery that keeps every version, and session hosts that read one version variable. The build signs in with a managed identity and Terraform with a federated token.">{{LAB}}</svg></div></figure>
+    <dl class="rules four">
+      <div><dt>No stored cloud passwords</dt><dd>Terraform signs in with workload identity federation. Packer uses the build VM's own managed identity.</dd></div>
+      <div><dt>A build server I can lose</dt><dd>One terraform apply brings it back from nothing in about 10 minutes.</dd></div>
+      <div><dt>Rollback is one line</dt><dd>Every session host reads its image version from a single Terraform variable. No rebuild.</dd></div>
+      <div><dt>Scanned before it merges</dt><dd>Gitleaks, TFLint, Checkov, Trivy and ansible-lint check every pull request.</dd></div>
+    </dl>
+    <p class="row"><a class="btn" href="https://github.com/Prakhar0517/avd-lab-azure">See the code on GitHub</a></p>
+  </div>
+</section>
+
+<section id="failures" data-part>
+  <div class="wrap">
+    <div class="head"><h2>Four failures from the lab, and what was really wrong</h2>
+    <p class="lead">I write up every serious failure: what I saw, the root cause, and what fixed it. These four taught me the most.</p></div>
+    <div class="fails">
+      <details open><summary>A clean-up script deleted a live identity</summary><dl><dt>What I saw</dt><dd>Three different sign-in errors in a row, while the secret in Key Vault looked fine.</dd><dt>Root cause</dt><dd>An old runbook step removed a service principal that was once meant to be temporary. By then the pipeline depended on it, and its secret pointed at nothing.</dd><dt>What found it</dt><dd>Comparing the secret's version history with the credentials the app really had, instead of guessing again.</dd></dl></details>
+      <details><summary>Git said clean, Terraform wanted to rebuild the server</summary><dl><dt>What I saw</dt><dd>No changes in git status, and a plan that would destroy the build server.</dd><dt>Root cause</dt><dd>An editor had changed only the line endings of one file. Git ignores that. Terraform hashes the raw bytes.</dd><dt>What fixed it</dt><dd>Pinning the line endings in .gitattributes, then forcing a fresh checkout of the file.</dd></dl></details>
+      <details><summary>The error message left out the answer</summary><dl><dt>What I saw</dt><dd>Packer listed the fields to leave empty for a managed identity. I left them empty, and it still failed.</dd><dt>Root cause</dt><dd>The message was missing one field.</dd><dt>What fixed it</dt><dd>Reading the plugin's source code instead of its error text.</dd></dl></details>
+      <details><summary>The first security scan found two live secrets</summary><dl><dt>What I saw</dt><dd>A scan of the whole git history turned up a service principal secret and a storage key.</dd><dt>Root cause</dt><dd>Both came from before the move to managed and federated identities.</dd><dt>What fixed it</dt><dd>Both were rotated or deleted the same day. The activity logs showed that neither had reached the public copy.</dd></dl></details>
+    </div>
+  </div>
+</section>
+
+<section id="about" data-part>
+  <div class="wrap about">
+    <div><h2>About me</h2>
+      <p class="lead">I'm a cloud and virtual desktop engineer at Accenture, in New Delhi. I work on Azure Virtual Desktop, and I build AI agents with one question in mind: what do they actually do when nobody is steering?</p>
+      <p>If you ran one of the games and your agents did something strange, I want to hear about it.</p>
+      <p class="row"><a class="btn main" href="https://www.linkedin.com/in/prakhar-sharma-098284174/">LinkedIn</a><a class="btn" href="mailto:prakhar0517@gmail.com">prakhar0517@gmail.com</a><a class="btn" href="https://github.com/Prakhar0517">GitHub</a></p></div>
+    <dl class="skills">
+      <dt>Azure</dt><dd>Virtual Desktop, Compute Gallery, Entra ID, Key Vault, FSLogix, Azure Monitor</dd>
+      <dt>Automation</dt><dd>Terraform, Packer, Ansible, Azure DevOps Pipelines, PowerShell</dd>
+      <dt>Agents</dt><dd>Python, Claude, MCP, scenario testing, human approval steps</dd>
+      <dt>Certified</dt><dd>Azure Virtual Desktop Specialty (AZ-140)<br>Azure Network Engineer Associate (AZ-700)<br>Azure Fundamentals (AZ-900)</dd>
+      <dt>Training</dt><dd>Microsoft DevOps Solutions (AZ-400 learning path)<br>Introduction to Linux (Linux Foundation LFS101)<br>AWS Solutions Architect course</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<section class="term" id="term" aria-label="Terminal"><div class="tbar"><span>PowerShell</span><button id="termx" aria-label="Close the terminal"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div><div class="tout" id="tout" tabindex="-1"></div><form id="tform"><label for="tin">PS C:\&gt;</label><input id="tin" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Command"></form><div class="tips" id="tips"></div></section>
+<dialog class="replay" id="replay"><div class="tbar"><span id="rname"></span><a id="rlink" target="_blank" rel="noopener">Open in its own tab</a><button id="rx" aria-label="Close the replay"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div><iframe id="rframe" title="Replay"></iframe></dialog>
+<script>
+const DATA = /*DATA*/null;
+/*LOOM*/
+/*APP*/
+</script>
+</body>
+</html>
